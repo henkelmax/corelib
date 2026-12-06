@@ -2,7 +2,7 @@ package de.maxhenkel.corelib.codec;
 
 import com.mojang.serialization.MapCodec;
 import de.maxhenkel.corelib.Logger;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.util.ProblemReporter;
@@ -33,37 +33,37 @@ public class ValueInputOutputUtils {
         return valueInput.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseThrow();
     }
 
-    public static TagValueOutput createValueOutput(BlockEntity blockEntity, HolderLookup.Provider provider) {
+    public static TagValueOutput createValueOutput(BlockEntity blockEntity, HolderGetter.Provider provider) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(blockEntity.problemPath(), Logger.INSTANCE)) {
             return TagValueOutput.createWithContext(scopedCollector, provider);
         }
     }
 
-    public static TagValueOutput createValueOutput(Entity entity, HolderLookup.Provider provider) {
+    public static TagValueOutput createValueOutput(Entity entity, HolderGetter.Provider provider) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(entity.problemPath(), Logger.INSTANCE)) {
             return TagValueOutput.createWithContext(scopedCollector, provider);
         }
     }
 
-    public static TagValueOutput createValueOutput(String problemPath, HolderLookup.Provider provider) {
+    public static TagValueOutput createValueOutput(String problemPath, HolderGetter.Provider provider) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(createPath(problemPath), Logger.INSTANCE)) {
             return TagValueOutput.createWithContext(scopedCollector, provider);
         }
     }
 
-    public static TagValueInput createValueInput(BlockEntity blockEntity, HolderLookup.Provider provider, CompoundTag tag) {
+    public static TagValueInput createValueInput(BlockEntity blockEntity, HolderGetter.Provider provider, CompoundTag tag) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(blockEntity.problemPath(), Logger.INSTANCE)) {
             return (TagValueInput) TagValueInput.create(scopedCollector, provider, tag);
         }
     }
 
-    public static TagValueInput createValueInput(Entity entity, HolderLookup.Provider provider, CompoundTag tag) {
+    public static TagValueInput createValueInput(Entity entity, HolderGetter.Provider provider, CompoundTag tag) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(entity.problemPath(), Logger.INSTANCE)) {
             return (TagValueInput) TagValueInput.create(scopedCollector, provider, tag);
         }
     }
 
-    public static TagValueInput createValueInput(String problemPath, HolderLookup.Provider provider, CompoundTag tag) {
+    public static TagValueInput createValueInput(String problemPath, HolderGetter.Provider provider, CompoundTag tag) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(createPath(problemPath), Logger.INSTANCE)) {
             return (TagValueInput) TagValueInput.create(scopedCollector, provider, tag);
         }

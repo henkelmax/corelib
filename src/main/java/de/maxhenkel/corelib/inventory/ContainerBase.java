@@ -25,12 +25,12 @@ public abstract class ContainerBase extends AbstractContainerMenu {
         if (playerInventory != null) {
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 9; j++) {
-                    addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18 + getInvOffset()));
+                    addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18 + getInvOffset(), Slot.Section.INVENTORY));
                 }
             }
 
             for (int k = 0; k < 9; k++) {
-                addSlot(new Slot(playerInventory, k, 8 + k * 18, 142 + getInvOffset()));
+                addSlot(new Slot(playerInventory, k, 8 + k * 18, 142 + getInvOffset(), Slot.Section.HOTBAR));
             }
         }
     }

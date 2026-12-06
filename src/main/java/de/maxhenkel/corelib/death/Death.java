@@ -10,7 +10,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -225,21 +224,15 @@ public class Death {
                 death.equipment.put(equipmentItem.slot(), equipmentItem.item());
             }
         } else {
-            Optional<CompoundTag> optionalEquipmentTag = ValueInputOutputUtils.getTag(valueInput, "Equipment");
-            if (optionalEquipmentTag.isPresent()) {
-                CompoundTag equipmentTag = optionalEquipmentTag.get();
-                for (Map.Entry<String, Tag> entry : equipmentTag.entrySet()) {
-                    if (entry.getValue() instanceof CompoundTag tag) {
-                        try {
-                            TagValueInput equipmentInput = ValueInputOutputUtils.createValueInput("death", valueInput.lookup(), tag);
-                            Optional<ItemStack> item = equipmentInput.read(ItemStack.MAP_CODEC);
-                            EquipmentSlot slot = EquipmentSlot.byName(entry.getKey());
-                            item.ifPresent(stack -> death.equipment.put(slot, stack));
-                        } catch (Exception ignored) {
-                        }
+            valueInput.child("Equipment").ifPresent(equipmentInput -> {
+                for (String key : equipmentInput.keySet()) {
+                    try {
+                        EquipmentSlot slot = EquipmentSlot.byName(key);
+                        equipmentInput.read(key, ItemStack.CODEC).ifPresent(stack -> death.equipment.put(slot, stack));
+                    } catch (Exception ignored) {
                     }
                 }
-            }
+            });
         }
 
         death.timestamp = valueInput.getLongOr("Timestamp", 0L);

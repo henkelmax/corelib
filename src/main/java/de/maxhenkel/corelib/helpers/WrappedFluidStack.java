@@ -4,7 +4,7 @@ import de.maxhenkel.corelib.FluidUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -23,7 +23,7 @@ public class WrappedFluidStack extends AbstractStack<FluidStack> {
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, int x, int y) {
         TextureAtlasSprite texture = FluidUtils.getFluidModel(stack.getFluid()).stillMaterial().sprite();
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x, y, 16, 16, FluidUtils.getTint(stack));
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, texture, x, y, 16, 16, FluidUtils.getTint(stack));
     }
 
     @Override
@@ -47,7 +47,7 @@ public class WrappedFluidStack extends AbstractStack<FluidStack> {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("").append(stack.getHoverName()).withStyle(stack.getFluid().getFluidType().getRarity().getStyleModifier());
+        return Component.literal("").append(stack.getHoverName()).withStyle(stack.getFluid().getRarity().getStyleModifier());
     }
 
     @Override
