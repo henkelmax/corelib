@@ -5,10 +5,7 @@ import de.maxhenkel.corelib.codec.EquipmentItem;
 import de.maxhenkel.corelib.codec.ValueInputOutputUtils;
 import de.maxhenkel.corelib.item.ItemUtils;
 import de.maxhenkel.corelib.player.PlayerUtils;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -195,7 +192,7 @@ public class Death {
         return stacks.stream().filter(itemStack -> !itemStack.isEmpty()).collect(Collectors.toList());
     }
 
-    public static Death read(HolderLookup.Provider registryAccess, CompoundTag tag) {
+    public static Death read(HolderGetter.Provider registryAccess, CompoundTag tag) {
         TagValueInput valueInput = ValueInputOutputUtils.createValueInput("death", registryAccess, tag);
         return read(valueInput);
     }
@@ -258,11 +255,11 @@ public class Death {
         write(valueOutput, key, true);
     }
 
-    public CompoundTag write(HolderLookup.Provider registryAccess) {
+    public CompoundTag write(HolderGetter.Provider registryAccess) {
         return write(registryAccess, true);
     }
 
-    public CompoundTag write(HolderLookup.Provider registryAccess, boolean withItems) {
+    public CompoundTag write(HolderGetter.Provider registryAccess, boolean withItems) {
         TagValueOutput valueOutput = ValueInputOutputUtils.createValueOutput("death", registryAccess);
         write(valueOutput, withItems);
         return ValueInputOutputUtils.toTag(valueOutput);
