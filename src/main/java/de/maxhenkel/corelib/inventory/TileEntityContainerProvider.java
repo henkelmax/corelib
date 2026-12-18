@@ -1,5 +1,6 @@
 package de.maxhenkel.corelib.inventory;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -25,8 +26,13 @@ public class TileEntityContainerProvider implements MenuProvider {
 
     public static void openGui(Player player, BlockEntity tileEntity, ContainerCreator containerCreator) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(new TileEntityContainerProvider(containerCreator, tileEntity), packetBuffer -> packetBuffer.writeBlockPos(tileEntity.getBlockPos()));
+            serverPlayer.openMenu(new TileEntityContainerProvider(containerCreator, tileEntity));
         }
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(tileEntity.getBlockPos());
     }
 
     @Override
